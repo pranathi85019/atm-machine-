@@ -1,0 +1,94 @@
+#include<stdio.h> 
+int main(){
+ int d5,d1; 
+int choice,amt; 
+int last_withdraw=0; 
+printf("enter initial ATM load(count of 500s and 100s");
+ scanf("%d%d",&d5,&d1);
+ while(1){ 
+printf("\n\n====ATM====\n"); 
+printf("1.withdraw amount\n"); 
+printf("2.check ATM status\n");
+ printf("3.deposit cash\n");
+ printf("4.mini statement\n");
+ printf("5.exit");
+ printf("enter your choice:");
+ scanf("%d",&choice);
+ switch(choice){
+ case 1:{ 
+printf("enter the amount to withdraw");
+ scanf("%d",&amt);
+ if(amt>10000){
+ printf("please enter less than 10000 only"); 
+break;}
+ if(amt%100!=0){ 
+printf("please enter multiples of 100 only"); 
+break;}
+ if(amt<=500) {
+ int need100 = amt / 100;
+ if (need100 > d1) {
+ printf("ATM does not have enough 100s"); 
+break;} 
+d1 = d1 - need100;
+ printf("cash dispenced:\n 500s=0\n100s=%d", need100); 
+last_withdraw = amt; 
+break; }
+ need100=5; 
+int use500=(amt-500)/500;
+ need100=need100+((amt-500)%500)/100; 
+if(need100>5) {
+ need100 -= 5;
+ use500 += 1;
+ }
+ if(need100>d1){
+ printf("ATM doesnot have enough 100s");
+ break;} 
+if(use500>d5){
+ printf("ATM does not enough 500s");
+ break;}
+ d1=d1-need100; 
+d5=d5-use500; 
+printf("cash dispenced\n"); 
+printf("500s=%d",use500); 
+printf("100s=%d",need100); 
+last_withdraw=amt;
+ break;}
+ } 
+}
+ 
+}
+case 2:
+printf("=====ATM======\n");
+printf("available 500s:%d",d5);
+printf("available 100s:%d",d1);
+printf("total cash:%d",d5*500=d1*100);
+break;
+case3:
+int add5,add1;
+printf("enter no of 500s to add");
+scanf("%d",&add5);
+printf("enter no of 100s to add");
+scanf("%d",&add1);
+d5=d5+add5;
+d5=d1+add1;
+printf("notes are added successfully");
+break;
+case4:
+if(last_withdraw=0){
+printf("no transaction yet");
+else{
+printf("your last transaction is %d",last_withdraw);
+}
+case5:
+printf("thankyou,visit again");
+return 0;
+default:
+printf("invalid choice!pls try again");
+}
+}
+
+
+
+
+
+
